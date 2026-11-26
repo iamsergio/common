@@ -71,8 +71,10 @@ fi
 
 [ -t 0 ] || die "asks for the values on a terminal; run it interactively"
 
+echo "Storing GitHub Actions secrets in the GitHub repository $slug."
+echo "Typing doesn't show. An empty value skips that secret and keeps what is stored."
 for name in "${names[@]}"; do
-    read -rsp "$name for $slug (empty to skip): " value
+    read -rsp "Value of $name: " value
     echo
     if [ -z "$value" ]; then
         echo "Skipped $name."

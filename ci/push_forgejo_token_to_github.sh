@@ -18,7 +18,10 @@ set -euo pipefail
 secrets="$(dirname "$0")/utils/push_github_secrets.sh"
 
 case ${1:-} in
-    "") exec "$secrets" FORGEJO_USERNAME FORGEJO_TOKEN ;;
+    "")
+        echo "FORGEJO_USERNAME is your user on the Forgejo server, FORGEJO_TOKEN an access token of"
+        echo "that user with read access to the repositories CI clones."
+        exec "$secrets" FORGEJO_USERNAME FORGEJO_TOKEN ;;
     --query) exec "$secrets" --query ;;
     -h|--help) sed -n '/^# Stores/,/^$/s/^# \{0,1\}//p' "$0" ;;
     *) echo "Error: unknown argument '$1'" >&2; exit 1 ;;
